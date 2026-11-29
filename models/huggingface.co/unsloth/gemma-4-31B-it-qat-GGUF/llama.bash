@@ -56,7 +56,7 @@ llama_run_model() {
     #   --ctx-size    Context size in tokens
     #   --parallel    Number of server slots
     #
-    ARGS+=(--kv-unified --cache-type-k f16 --cache-type-v f16 --ctx-size 131072 --parallel 1)
+    ARGS+=(--kv-unified --cache-type-k f16 --cache-type-v f16 --ctx-size 131072 --parallel 2)
 
     # Prompt cache tuning:
     #

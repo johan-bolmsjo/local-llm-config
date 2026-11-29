@@ -1,7 +1,7 @@
 # Local LLM Config
 
 This repository provides configurations for running local Large Language Models
-(LLMs) with the [Pi coding agent](https://pi.dev) and
+(LLMs) with the [Pi agent harness](https://pi.dev) and
 [llama.cpp](https://github.com/ggml-org/llama.cpp).
 
 The models are tuned for an AMD Strix Halo computer with 64 GB of memory.
@@ -10,5 +10,5 @@ comes highly recommended for setting up an inference environment for the same.
 
 ## Repository Structure
 
-- `agent/`: Pi coding agent configuration.
+- `agents/`: Pi agent harness configuration.
 - `models/`: llama.cpp model configuration files.

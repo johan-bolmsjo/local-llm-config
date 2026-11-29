@@ -1,0 +1,31 @@
+{
+  "lastChangelogVersion": "1.7.0",
+  "defaultProvider": "llamacpp",
+  "defaultModel": "local/inkling-2-mini",
+  "hideThinkingBlock": false,
+  "packages": [
+    "npm:@narumitw/pi-stamp"
+  ],
+  "defaultThinkingLevel": "medium",
+  "enabledModels": [
+    "llamacpp/local/128k-text-image",
+    "llamacpp/local/256k-text-image",
+    "llamacpp/local/qwen3.8-27b",
+    "llamacpp/local/inkling-2-mini",
+    "openrouter/deepseek/deepseek-v4.1-flash-1017"
+  ],
+  "theme": "dark",
+  "compaction": {
+    "enabled": false
+  },
+  "modelThinkingLevels": {
+    "llamacpp/local/128k-text-image": "off",
+    "llamacpp/local/qwen3.8-27b": "xhigh",
+    "llamacpp/local/inkling-2-mini": "medium",
+    "llamacpp/local/256k-text-image": "off",
+    "openrouter/deepseek/deepseek-v4.1-flash-1017": "xhigh"
+  },
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:@narumitw/pi-stamp\",\"scope\":\"user\"}": "0.54.4"
+  }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# External sandbox for locking down the Pi coding agent (https://pi.dev)
+# External sandbox for locking down the Pi agent harness (https://pi.dev)
 # which only knows YOLO mode.
 #
 # Bars access to all directories except for the current working

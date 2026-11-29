@@ -1,0 +1,21 @@
+{
+	"responseTiming": "duration",
+	"showExactTimeline": false,
+	"metadataLayout": "compact",
+	"showRequestedModel": true,
+	"showPiThinkingLevel": true,
+	"showInputTokens": false,
+	"showOutputTokens": false,
+	"showReasoningTokens": false,
+	"showCacheReadTokens": false,
+	"showCacheWriteTokens": false,
+	"showTotalTokens": false,
+	"showCallCost": false,
+	"showDiagnostics": false,
+	"showResponseId": false,
+	"showTimeSinceUser": false,
+	"toolStamps": false,
+	"dateContext": "always",
+	"showSeconds": false,
+	"hourCycle": "24h"
+}

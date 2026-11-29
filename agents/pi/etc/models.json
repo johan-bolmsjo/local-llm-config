@@ -1,0 +1,98 @@
+{
+    "providers": {
+        "llamacpp": {
+            "baseUrl": "http://localhost:1337/v1",
+            "api": "openai-completions",
+            "apiKey": "none",
+            "models": [
+                { "id": "local/qwen3.8-27b",
+                  "contextWindow": 192000,
+		  "maxTokens": 72000,
+                  "input": ["text", "image"],
+		  "reasoning": true,
+		  "thinkingLevelMap": {
+		      "off": "none",
+		      "minimal": null,
+		      "low": "low",
+		      "medium": "medium",
+		      "high": null,
+		      "xhigh": "xhigh"
+		  },
+		  "compat": {
+		      "thinkingFormat": "chat-template",
+		      "chatTemplateKwargs": {
+			  "reasoning_effort": { "$var": "thinking.effort" }
+		      }
+		  }
+                },
+                { "id": "local/inkling-2-mini",
+                  "contextWindow": 256000,
+		  "maxTokens": 96000,
+                  "input": ["text", "image"],
+		  "reasoning": true,
+		  "thinkingLevelMap": {
+		      "off": "none",
+		      "minimal": "minimal",
+		      "low": "low",
+		      "medium": "medium",
+		      "high": "high",
+		      "xhigh": null,
+		      "max": "max"
+		  },
+		  "compat": {
+		      "thinkingFormat": "chat-template",
+		      "chatTemplateKwargs": {
+			  "reasoning_effort": { "$var": "thinking.effort" }
+		      }
+		  }
+                },
+                { "id": "local/128k-text-image",
+                  "contextWindow": 128000,
+                  "input": ["text", "image"]
+                },
+                { "id": "local/256k-text-image",
+                  "contextWindow": 256000,
+                  "input": ["text", "image"]
+                }
+            ]
+        },
+	"openrouter": {
+	    "models": [
+		{
+		    "id": "deepseek/deepseek-v4.1-flash-1017",
+		    "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+		    "reasoning": true,
+		    "input": [
+			"text",
+			"image"
+		    ],
+		    "thinkingLevelMap": {
+			"off": "none",
+			"minimal": null,
+			"low": null,
+			"medium": null,
+			"high": "high",
+			"xhigh": "xhigh",
+			"max": null
+		    },
+		    "contextWindow": 1048576,
+		    "maxTokens": 384000,
+		    "cost": {
+			"input": 0.15,
+			"output": 0.6,
+			"cacheRead": 0.003,
+			"cacheWrite": 0
+		    },
+		    "compat": {
+			"supportsDeveloperRole": false,
+			"thinkingFormat": "openrouter",
+			"sendSessionAffinityHeaders": true,
+			"requiresReasoningContentOnAssistantMessages": true
+		    }
+		}
+	    ],
+	    "api": "openai-completions",
+	    "baseUrl": "https://openrouter.ai/api/v1"
+	}
+    }
+}

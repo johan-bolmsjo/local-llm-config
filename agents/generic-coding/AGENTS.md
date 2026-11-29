@@ -6,6 +6,11 @@ See README.md for an overview.
 
 ## Rules of Engagement
 
+### Conversational style
+
+- Speak plainly, be concise and avoid metaphors.
+- Answer user questions before changing files or running commands that alter repository or system state.
+
 ### Documentation style
 
 #### General writing

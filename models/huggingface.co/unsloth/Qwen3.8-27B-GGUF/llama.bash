@@ -51,8 +51,7 @@ llama_run_model() {
     #   --ctx-size    Context size in tokens
     #   --parallel    Number of server slots
     #
-    #ARGS+=(--kv-unified --cache-type-k f16 --cache-type-v f16 --ctx-size 196608 --parallel 1)
-    ARGS+=(--kv-unified --cache-type-k f16 --cache-type-v f16 --ctx-size 262144 --parallel 1)
+    ARGS+=(--kv-unified --cache-type-k f16 --cache-type-v f16 --ctx-size 196608 --parallel 1)
 
     # Prompt cache tuning:
     #
@@ -61,7 +60,7 @@ llama_run_model() {
     #   --batch-size
     #   --ubatch-size
     #
-    ARGS+=(--cache-ram 8192 --ctx-checkpoints 32 --batch-size 1024 --ubatch-size 1024)
+    ARGS+=(--cache-ram 4096 --ctx-checkpoints 16 --batch-size 1024 --ubatch-size 1024)
 
     # Multi Token Prediction (MTP), speeds up token generation.
     ARGS+=(--spec-type draft-mtp --spec-draft-n-max 3)
