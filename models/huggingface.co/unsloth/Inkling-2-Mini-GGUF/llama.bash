@@ -42,6 +42,9 @@ llama_run_model() {
     # API protocol
     ARGS+=(--jinja)
 
+    # ROCm must haves
+    ARGS+=(--load-mode none --flash-attn on)
+
     ARGS+=(--no-warmup)
 
     # KV cache tuning:

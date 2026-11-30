@@ -43,7 +43,7 @@ llama_run_model() {
     ARGS+=(--jinja)
 
     # ROCm must haves
-    ARGS+=(--no-mmap --flash-attn on)
+    ARGS+=(--load-mode none --flash-attn on)
 
     ARGS+=(--no-warmup)
 
