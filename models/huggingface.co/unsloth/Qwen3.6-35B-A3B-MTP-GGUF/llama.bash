@@ -64,7 +64,7 @@ llama_run_model() {
     # Multi Token Prediction (MTP), speeds up token generation.
     ARGS+=(--spec-type draft-mtp --spec-draft-n-max 2)
 
-    # Model tuning: https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF
+    # Model tuning: https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF
     case "${LLM_MODEL_TUNING:=0}" in
 	1)
 	    echo "Thinking mode for general tasks"
