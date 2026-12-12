@@ -14,5 +14,5 @@ Create an SSH tunnel from the host running the Pi agent harness to the
 host running the LLM server if the two are running on separate hosts.
 
 ```bash
-ssh -N -L 1337:localhost:1337 LLM_SERVER_HOST
+ssh -N -L 9931:localhost:9931 LLM_SERVER_HOST
 ```

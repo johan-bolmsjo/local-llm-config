@@ -45,7 +45,7 @@ llama_run_model() {
     ARGS+=(--log-colors on --log-verbosity 4)
 
     # Service address
-    ARGS+=(--host 127.0.0.1 --port 1337)
+    ARGS+=(--host 127.0.0.1)
 
     # API protocol
     ARGS+=(--jinja)
