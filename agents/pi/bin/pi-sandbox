@@ -43,12 +43,14 @@ while read -r bind; do
     ARGS+=(--ro-bind-try "$bind" "$bind")
 done <<EOF
 /etc/alternatives
+/etc/fonts
 /etc/gai.conf
 /etc/host.conf
 /etc/hostname
 /etc/hosts
 /etc/hosts.allow
 /etc/hosts.deny
+/etc/java-21-openjdk
 /etc/ld.so.cache
 /etc/ld.so.preload
 /etc/localtime
@@ -93,9 +95,12 @@ fi
 
 # Bar write access to workspace critical directories to prevent agent tampering.
 # Adjust if you want the agent to make code commit autonomously.
-for d in .git .hg .pi; do
+for d in .git .hg; do
     ARGS+=(--ro-bind-try "$WORK_DIR/$d" "$WORK_DIR/$d")
 done
 readonly ARGS
+
+# Workaround for PlantUML: Make it operate in headless mode
+unset DISPLAY
 
 exec bwrap --setenv PS1 "sandbox$ " "${ARGS[@]}" pi --offline "$@"
