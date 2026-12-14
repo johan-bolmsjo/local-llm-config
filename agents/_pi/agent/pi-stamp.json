@@ -17,5 +17,6 @@
 	"toolStamps": false,
 	"dateContext": "always",
 	"showSeconds": false,
-	"hourCycle": "24h"
+	"hourCycle": "24h",
+	"showOutputThroughput": true
 }

@@ -1,11 +1,11 @@
 {
     "providers": {
         "llamacpp": {
-            "baseUrl": "http://localhost:9931/v1",
+            "baseUrl": "http://localhost:1337/v1",
             "api": "openai-completions",
             "apiKey": "none",
             "models": [
-                { "id": "local/qwen3.8-27b",
+                { "id": "Qwen3.8-27B",
                   "contextWindow": 192000,
 		  "maxTokens": 72000,
                   "input": ["text", "image"],
@@ -25,7 +25,27 @@
 		      }
 		  }
                 },
-                { "id": "local/inkling-2-mini",
+                { "id": "Qwen4-35B-A3B",
+                  "contextWindow": 256000,
+		  "maxTokens": 96000,
+                  "input": ["text", "image"],
+		  "reasoning": true,
+		  "thinkingLevelMap": {
+		      "off": "off",
+		      "minimal": null,
+		      "low": "low",
+		      "medium": null,
+		      "high": "high",
+		      "xhigh": "xhigh"
+		  },
+		  "compat": {
+		      "thinkingFormat": "chat-template",
+		      "chatTemplateKwargs": {
+			  "reasoning_effort": { "$var": "thinking.effort" }
+		      }
+		  }
+                },
+                { "id": "Inkling-2-Mini",
                   "contextWindow": 256000,
 		  "maxTokens": 96000,
                   "input": ["text", "image"],
@@ -46,11 +66,11 @@
 		      }
 		  }
                 },
-                { "id": "local/128k-text-image",
+                { "id": "128k-text-image",
                   "contextWindow": 128000,
                   "input": ["text", "image"]
                 },
-                { "id": "local/256k-text-image",
+                { "id": "256k-text-image",
                   "contextWindow": 256000,
                   "input": ["text", "image"]
                 }

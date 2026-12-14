@@ -10,5 +10,6 @@ comes highly recommended for setting up an inference environment for the same.
 
 ## Repository Structure
 
-- `agents/`: Pi agent harness configuration.
+- `agents/`: Agent harness configuration and global model steering.
 - `models/`: llama.cpp model configuration files.
+- `project/`: Project specific model steering.

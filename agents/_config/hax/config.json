@@ -1,0 +1,26 @@
+{
+    "presets": {
+	"deepseek-v4.1-flash": {
+	    "tint": "rose",
+	    "provider": "openrouter",
+	    "model": "deepseek/deepseek-v4.1-flash-1017",
+	    "effort": "high"
+	},
+	"llamacpp": {
+	    "tint": "sage",
+	    "provider": "llamacpp"
+	},
+	"reviewer-doc-style": {
+	    "tint": "violet",
+	    "provider": "llamacpp",
+	    "system_prompt_append": "@~/.config/hax/prompts/review-doc-style.md",
+	    "description": "Subagent for reviewing technical documentation and findings for clarity, structure, attribution, tone, and consistency. Covers Markdown, READMEs, documentation comments, manuals, help text, and technical reports. Read-only unless editing is requested; reports findings with stable rule IDs. Call the subagent with document paths and any task-specific focus. Detailed steering is not needed as the subagent defines the review criteria itself."
+	},
+	"reviewer-doc-facts": {
+	    "tint": "violet",
+	    "provider": "llamacpp",
+	    "system_prompt_append": "@~/.config/hax/prompts/review-doc-facts.md",
+	    "description": "Subagent for fact checking technical documentation against referenced data, that documents are internally consistent and that diagrams are correct. It covers Markdown, READMEs, documentation comments, manuals, help text, and technical reports. Read-only unless editing is requested; reports findings with stable rule IDs. Call the subagent with document paths and any task-specific focus. Detailed steering is not needed as the subagent defines the review criteria itself."
+	}
+    }
+}

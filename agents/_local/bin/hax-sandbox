@@ -1,0 +1,116 @@
+#!/usr/bin/env bash
+# External sandbox for locking down the hax coding agent (https://usehax.dev/)
+# which only knows YOLO mode.
+#
+# Bars access to all directories except for the current working
+# directory and needed system and configuration directories.
+#
+# NOTE: Networking is left intact.
+#
+# Troubleshoot with `strace --follow-forks -t -o strace.log hax-sandbox`
+#
+# Usage:
+#
+#   hax-sandbox HAX_ARGS
+#
+
+WORK_DIR="$(pwd)"
+readonly WORK_DIR
+
+declare -a ARGS=()
+ARGS+=(--new-session)
+ARGS+=(--die-with-parent)
+ARGS+=(--unshare-all)
+ARGS+=(--share-net)
+ARGS+=(--dev /dev)
+ARGS+=(--proc /proc)
+ARGS+=(--tmpfs /tmp)
+
+# read-only: System programs and libraries
+while read -r bind; do
+    ARGS+=(--ro-bind-try "$bind" "$bind")
+done <<EOF
+/bin
+/lib
+/lib32
+/lib64
+/usr
+EOF
+
+# read-only: System configuration needed by various tools
+ARGS+=(--dir /etc)
+while read -r bind; do
+    ARGS+=(--ro-bind-try "$bind" "$bind")
+done <<EOF
+/etc/alternatives
+/etc/fonts
+/etc/gai.conf
+/etc/host.conf
+/etc/hostname
+/etc/hosts
+/etc/hosts.allow
+/etc/hosts.deny
+/etc/java-21-openjdk
+/etc/ld.so.cache
+/etc/ld.so.preload
+/etc/localtime
+/etc/nsswitch.conf
+/etc/passwd
+/etc/pki
+/etc/resolv.conf
+/etc/ssl
+EOF
+
+# Default empty /home
+ARGS+=(--dir /home)
+
+# read-only: Select paths under home directory
+while read -r bind; do
+    ARGS+=(--ro-bind-try "$bind" "$bind")
+done <<EOF
+$HOME/.local/bin
+$HOME/.local/include
+$HOME/.local/lib
+$HOME/.local/lib64
+$HOME/.local/libexec
+$HOME/.local/share
+$(go env GOROOT 2>/dev/null || true)
+$(go env GOENV 2>/dev/null || true)
+EOF
+
+# read/write: hax agent configuration and current working directory.
+#
+# NOTE: The `~/.local/state/hax` bind will expose any authentication tokens
+#       stored within to the agent itself.
+while read -r bind; do
+    ARGS+=(--bind "$bind" "$bind")
+done <<EOF
+$HOME/.cache/hax
+$HOME/.config/hax
+$HOME/.local/state/hax
+$WORK_DIR
+$(go env GOCACHE 2>/dev/null || true)
+$(go env GOMODCACHE 2>/dev/null || true)
+EOF
+
+# read/write: Wayland socket for clipboard (needed for pasting images)
+WAYLAND_SOCKET="$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY"
+if [ -n "$XDG_RUNTIME_DIR" ] && [ -n "$WAYLAND_DISPLAY" ] && [ -S "$WAYLAND_SOCKET" ]; then
+    ARGS+=(--ro-bind "$WAYLAND_SOCKET" "$WAYLAND_SOCKET")
+fi
+
+# Bar write access to workspace critical directories to prevent agent tampering.
+# Adjust if you want the agent to make code commit autonomously.
+for d in .git .hg; do
+    ARGS+=(--ro-bind-try "$WORK_DIR/$d" "$WORK_DIR/$d")
+done
+readonly ARGS
+
+# Workaround for PlantUML: Make it operate in headless mode
+unset DISPLAY
+
+# A minimal Emacs look a like ("apt install zile")
+# Could not get regular Emacs to play nice inside bwrap sandbox ("emacs -nw -Q")
+export EDITOR="zile"
+
+exec bwrap --setenv PS1 "sandbox$ " "${ARGS[@]}" hax "$@"
