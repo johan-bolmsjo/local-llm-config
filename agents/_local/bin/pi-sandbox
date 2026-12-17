@@ -77,10 +77,13 @@ $(go env GOENV 2>/dev/null || true)
 EOF
 
 # read/write: Pi agent configuration and current working directory
-# Note: The `~/.pi` bind will expose any authentication tokens stored within to the agent itself.
+#
+# NOTE: The `~/.pi` bind will expose any authentication tokens stored
+#       within to the agent itself.
 while read -r bind; do
     ARGS+=(--bind "$bind" "$bind")
 done <<EOF
+$HOME/.agents
 $HOME/.pi
 $WORK_DIR
 $(go env GOCACHE 2>/dev/null || true)

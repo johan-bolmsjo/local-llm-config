@@ -85,6 +85,7 @@ EOF
 while read -r bind; do
     ARGS+=(--bind "$bind" "$bind")
 done <<EOF
+$HOME/.agents
 $HOME/.cache/hax
 $HOME/.config/hax
 $HOME/.local/state/hax

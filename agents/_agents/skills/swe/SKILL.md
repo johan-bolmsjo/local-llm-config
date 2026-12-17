@@ -1,6 +1,6 @@
 ---
 name: swe
-description: Software development and testing methodologies: software components responsibilities, API semantics, naming, purity, testing, and dependencies. Follow these rules when writing or editing source code and tests, or when creating design documents influenced by implementation considerations, such as architecture or design documents for software components.
+description: "Software development and testing methodologies: software components responsibilities, API semantics, naming, purity, testing, and dependencies. Follow these rules when writing or editing source code and tests, or when creating design documents influenced by implementation considerations, such as architecture or design documents for software components."
 ---
 
 # Source code documentation style guide
