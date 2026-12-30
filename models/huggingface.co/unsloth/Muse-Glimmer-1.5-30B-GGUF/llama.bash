@@ -2,7 +2,7 @@
 #
 # Usage:
 #
-#   source llama.bash && LLM_MODEL_DIR=... LLM_MODEL_TUNING=1|2|3|4 llama_run_model
+#   source llama.bash && LLM_MODEL_DIR=... llama_run_model
 #   source llama.bash && llama_monitor_server
 #
 
@@ -16,7 +16,7 @@ llama_timestamp_lines() {
 
 # llama_run_model :: Run llama-server in a primitive restart loop, collect logs
 #
-# Model: Qwen3.6-35B-A3B (8-bit quant, 128k context window, MTP)
+# Model: Muse-Glimmer-1.5-30B-GGUF (4-bit quant, 2*300k context window)
 #
 llama_run_model() {
     if [ -z "$LLM_MODEL_DIR" ]; then
@@ -25,10 +25,19 @@ llama_run_model() {
     fi
 
     # Regular model
-    local -a ARGS=(--model "$LLM_MODEL_DIR/Qwen3.6-35B-A3B-UD-Q8_K_XL.gguf")
+    local -a ARGS=(--model "$LLM_MODEL_DIR/Muse-Glimmer-1.5-30B-Q8_0.gguf")
+    #local -a ARGS=(--model "$LLM_MODEL_DIR/Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf")
+
+    # Draft model (DFlash)
+    ARGS+=(--spec-draft-model "$LLM_MODEL_DIR/dflash/dflash-Muse-Glimmer-1.5-30B-Q8_0.gguf")
+    #ARGS+=(--spec-draft-model "$LLM_MODEL_DIR/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf")
+
+    #ARGS+=(--spec-type draft-dflash --spec-draft-n-max 3)
+    ARGS+=(--spec-type draft-dflash --spec-draft-n-max 5)
 
     # Vision model
-    ARGS+=(--mmproj "$LLM_MODEL_DIR/mmproj-F16.gguf")
+    ARGS+=(--mmproj "$LLM_MODEL_DIR/mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf")
+    ARGS+=(--image-max-tokens 4096)
 
     # Logging
     ARGS+=(--log-colors on --log-verbosity 4)
@@ -50,7 +59,7 @@ llama_run_model() {
     #   --ctx-size    Context size in tokens
     #   --parallel    Number of server slots
     #
-    ARGS+=(--kv-unified --cache-type-k f16 --cache-type-v f16 --ctx-size 131072 --parallel 1)
+    ARGS+=(--kv-unified --cache-type-k f16 --cache-type-v f16 --ctx-size 300000 --parallel 3)
 
     # Prompt cache tuning:
     #
@@ -59,31 +68,14 @@ llama_run_model() {
     #   --batch-size
     #   --ubatch-size
     #
-    ARGS+=(--cache-ram 2048 --ctx-checkpoints 16 --batch-size 1024 --ubatch-size 1024)
+    ARGS+=(--cache-ram 8192 --ctx-checkpoints 32 --batch-size 1024 --ubatch-size 1024)
 
-    # Multi Token Prediction (MTP), speeds up token generation.
-    ARGS+=(--spec-type draft-mtp --spec-draft-n-max 2)
+    #ARGS+=(--temp 1.0 --top-p 0.95 --top-k 64 --reasoning-effort high)
+    ARGS+=(--temp 1.0 --top-p 0.95 --top-k 64 --reasoning-effort xhigh)
 
-    # Model tuning: https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF
-    case "${LLM_MODEL_TUNING:=0}" in
-	1)
-	    echo "Thinking mode for general tasks"
-	    ARGS+=(--temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --presence-penalty 1.5 --repeat-penalty 1.0 --reasoning on --reasoning-preserve)
-	    ;;
-	2)
-	    echo "Thinking mode for precise coding tasks"
-	    ARGS+=(--temp 0.6 --top-p 0.95 --top-k 20 --min-p 0.0 --presence-penalty 0.0 --repeat-penalty 1.0 --reasoning on --reasoning-preserve)
-	    ;;
-	3)
-	    echo "Instruct (or non-thinking) mode for general tasks"
-	    ARGS+=(--temp 0.7 --top-p 0.8 --top-k 20 --min-p 0.0 --presence-penalty 1.5 --repeat-penalty 1.0 --reasoning off)
-	    ;;
-	4)
-	    echo "Instruct (or non-thinking) mode for reasoning tasks"
-	    ARGS+=(--temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --presence-penalty 1.5 --repeat-penalty 1.0 --reasoning off)
-	    ;;
-    esac
-    ARGS+=(--image-min-tokens 1024)
+    # Override chat template current_date to avoid triggering a full prefill at midnight.
+    #ARGS+=(--chat-template-kwargs '{"current_date":"{today}"}')
+    ARGS+=(--chat-template-kwargs '{"current_date":"undefined"}')
     readonly ARGS
 
     # Crash loop

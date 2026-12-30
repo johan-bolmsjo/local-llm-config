@@ -5,29 +5,9 @@
             "api": "openai-completions",
             "apiKey": "none",
             "models": [
-                { "id": "Qwen3.8-27B",
-                  "contextWindow": 192000,
-		  "maxTokens": 72000,
-                  "input": ["text", "image"],
-		  "reasoning": true,
-		  "thinkingLevelMap": {
-		      "off": "none",
-		      "minimal": null,
-		      "low": "low",
-		      "medium": "medium",
-		      "high": null,
-		      "xhigh": "xhigh"
-		  },
-		  "compat": {
-		      "thinkingFormat": "chat-template",
-		      "chatTemplateKwargs": {
-			  "reasoning_effort": { "$var": "thinking.effort" }
-		      }
-		  }
-                },
                 { "id": "Qwen4-35B-A3B",
-                  "contextWindow": 256000,
-		  "maxTokens": 96000,
+                  "contextWindow": 300000,
+		  "maxTokens": 100000,
                   "input": ["text", "image"],
 		  "reasoning": true,
 		  "thinkingLevelMap": {
@@ -36,7 +16,50 @@
 		      "low": "low",
 		      "medium": null,
 		      "high": "high",
-		      "xhigh": "xhigh"
+		      "xhigh": "xhigh",
+		      "max": null
+		  },
+		  "compat": {
+		      "thinkingFormat": "chat-template",
+		      "chatTemplateKwargs": {
+			  "reasoning_effort": { "$var": "thinking.effort" }
+		      }
+		  }
+                },
+                { "id": "Muse-Glimmer-1.5-30B",
+                  "contextWindow": 300000,
+		  "maxTokens": 100000,
+                  "input": ["text", "image"],
+		  "reasoning": true,
+		  "thinkingLevelMap": {
+		      "off": null,
+		      "minimal": null,
+		      "low": "low",
+		      "medium": "medium",
+		      "high": "high",
+		      "xhigh": "xhigh",
+		      "max": null
+		  },
+		  "compat": {
+		      "thinkingFormat": "chat-template",
+		      "chatTemplateKwargs": {
+			  "reasoning_effort": { "$var": "thinking.effort" }
+		      }
+		  }
+                },
+                { "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+                  "contextWindow": 500000,
+		  "maxTokens": 150000,
+                  "input": ["text", "image"],
+		  "reasoning": true,
+		  "thinkingLevelMap": {
+		      "off": null,
+		      "minimal": null,
+		      "low": "low",
+		      "medium": null,
+		      "high": "high",
+		      "xhigh": null,
+		      "max": "max"
 		  },
 		  "compat": {
 		      "thinkingFormat": "chat-template",
@@ -65,22 +88,14 @@
 			  "reasoning_effort": { "$var": "thinking.effort" }
 		      }
 		  }
-                },
-                { "id": "128k-text-image",
-                  "contextWindow": 128000,
-                  "input": ["text", "image"]
-                },
-                { "id": "256k-text-image",
-                  "contextWindow": 256000,
-                  "input": ["text", "image"]
                 }
             ]
         },
 	"openrouter": {
 	    "models": [
 		{
-		    "id": "deepseek/deepseek-v4.1-flash-1017",
-		    "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+		    "id": "deepseek/deepseek-v4.1-flash-1214",
+		    "name": "DeepSeek V4.1 Flash 1214",
 		    "reasoning": true,
 		    "input": [
 			"text",
@@ -89,25 +104,118 @@
 		    "thinkingLevelMap": {
 			"off": "none",
 			"minimal": null,
-			"low": null,
+			"low": "low",
 			"medium": null,
+			"high": "high",
+			"xhigh": null,
+			"max": "max"
+		    },
+		    "contextWindow": 1048576,
+		    "maxTokens": 262144,
+		    "cost": {
+			"input": 0.25,
+			"output": 1,
+			"cacheRead": 0.005,
+			"cacheWrite": 0
+		    },
+		    "compat": {
+			"supportsStrictMode": true,
+			"supportsStore": false,
+			"supportsReasoningEffort": true,
+			"supportsUsageInStreaming": true,
+			"maxTokensField": "max_tokens",
+			"sendSessionAffinityHeaders": true,
+			"supportsLongCacheRetention": false,
+			"thinkingFormat": "openai"
+		    }
+		},
+		{
+		    "id": "mistralai/mistral-5-nano",
+		    "name": "Mistral 5 Nano (OpenRouter)",
+		    "reasoning": true,
+		    "input": ["text", "image"],
+		    "contextWindow": 1048576,
+		    "maxTokens": 262144,
+		    "cost": {
+			"input": 0.0525,
+			"output": 0.15,
+			"cacheRead": 0.00625,
+			"cacheWrite": 0
+		    },
+		    "thinkingLevelMap": {
+			"off": null,
+			"minimal": null,
+			"low": "low",
+			"medium": null,
+			"high": "high",
+			"xhigh": null,
+			"max": "max"
+		    },
+		    "compat": {
+			"supportsReasoningEffort": true,
+			"thinkingFormat": "openai",
+			"supportsDeveloperRole": false,
+			"supportsUsageInStreaming": true
+		    }
+		},
+		{
+		    "id": "mistralai/mistral-5-flash",
+		    "name": "Mistral 5 Flash (OpenRouter)",
+		    "reasoning": true,
+		    "input": ["text", "image"],
+		    "contextWindow": 1048576,
+		    "maxTokens": 262144,
+		    "cost": {
+			"input": 0.105,
+			"output": 0.30,
+			"cacheRead": 0.0125,
+			"cacheWrite": 0
+		    },
+		    "thinkingLevelMap": {
+			"off": null,
+			"minimal": null,
+			"low": "low",
+			"medium": null,
+			"high": "high",
+			"xhigh": null,
+			"max": "max"
+		    },
+		    "compat": {
+			"supportsReasoningEffort": true,
+			"thinkingFormat": "openai",
+			"supportsDeveloperRole": false,
+			"supportsUsageInStreaming": true
+		    }
+		},
+		{
+		    "id": "google/gemini-4-neon",
+		    "name": "Google: Gemini 4 Neon",
+		    "reasoning": true,
+		    "input": [
+			"text",
+			"image"
+		    ],
+		    "thinkingLevelMap": {
+			"off": null,
+			"minimal": null,
+			"low": "low",
+			"medium": "medium",
 			"high": "high",
 			"xhigh": "xhigh",
 			"max": null
 		    },
 		    "contextWindow": 1048576,
-		    "maxTokens": 384000,
+		    "maxTokens": 943718,
 		    "cost": {
-			"input": 0.15,
-			"output": 0.6,
-			"cacheRead": 0.003,
+			"input": 3,
+			"output": 15,
+			"cacheRead": 0.15,
 			"cacheWrite": 0
 		    },
 		    "compat": {
-			"supportsDeveloperRole": false,
 			"thinkingFormat": "openrouter",
-			"sendSessionAffinityHeaders": true,
-			"requiresReasoningContentOnAssistantMessages": true
+			"supportsStrictMode": true,
+			"sendSessionAffinityHeaders": true
 		    }
 		}
 	    ],

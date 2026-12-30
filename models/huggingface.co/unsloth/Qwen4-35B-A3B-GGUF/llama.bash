@@ -25,20 +25,26 @@ llama_run_model() {
     fi
 
     # Regular model. Pick your poison!
-    #local -a ARGS=(--model "$LLM_MODEL_DIR/UD-Q8_K_XL/Qwen4-35B-A3B-UD-Q8_K_XL-00001-of-00002.gguf")
-    local -a ARGS=(--model "$LLM_MODEL_DIR/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf")
+    local -a ARGS=(--model "$LLM_MODEL_DIR/UD-Q6_K/Qwen4-35B-A3B-UD-Q6_K-00001-of-00002.gguf")
+    #local -a ARGS=(--model "$LLM_MODEL_DIR/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf")
 
-    # Draft model (MTP) - fixed version, otherwise not needed
+    # Draft model (MTP)
     #ARGS+=(--model-draft "$LLM_MODEL_DIR/MTP/mtp-Qwen4-35B-A3B-BF16.gguf")
     #ARGS+=(--model-draft "$LLM_MODEL_DIR/MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf")
-    ARGS+=(--model-draft "$LLM_MODEL_DIR/MTP/mtp-Qwen4-35B-A3B-Q5_K.gguf")
+    #ARGS+=(--model-draft "$LLM_MODEL_DIR/MTP/mtp-Qwen4-35B-A3B-Q5_K.gguf")
+    ARGS+=(--spec-type draft-mtp --spec-draft-n-max 2)
+
+    # Draft model (DFlash)
+    #ARGS+=(--model-draft "$LLM_MODEL_DIR/MTP/dflash-Qwen4-35B-A3B-Q8_0.gguf")
+    #ARGS+=(--model-draft "$LLM_MODEL_DIR/MTP/dflash-Qwen4-35B-A3B-Q4_K_M.gguf")
+    #ARGS+=(--spec-type draft-dflash --spec-draft-n-max 2)
 
     # Engram file. Mix and match!
     ARGS+=(--ple "$LLM_MODEL_DIR/engram/Qwen4-35B-A3B-engram-Q8_0.gguf_file")
     #ARGS+=(--ple "$LLM_MODEL_DIR/engram/Qwen4-35B-A3B-engram-IQ4_NL.gguf_file")
 
     # Vision model
-    ARGS+=(--mmproj "$LLM_MODEL_DIR/mmproj-F16.gguf")
+    ARGS+=(--mmproj "$LLM_MODEL_DIR/mmproj-BF16.gguf")
     ARGS+=(--image-min-tokens 4096)
 
     # Logging
@@ -63,7 +69,7 @@ llama_run_model() {
     #   --ctx-size    Context size in tokens
     #   --parallel    Number of server slots
     #
-    ARGS+=(--kv-unified --cache-type-k f16 --cache-type-v f16 --ctx-size 262144 --parallel 2)
+    ARGS+=(--kv-unified --cache-type-k f16 --cache-type-v f16 --ctx-size 300000 --parallel 2)
 
     # Prompt cache tuning:
     #
@@ -73,9 +79,6 @@ llama_run_model() {
     #   --ubatch-size
     #
     ARGS+=(--cache-ram 8192 --ctx-checkpoints 32 --batch-size 1024 --ubatch-size 1024)
-
-    # Multi Token Prediction (MTP), speeds up token generation.
-    ARGS+=(--spec-type draft-mtp --spec-draft-n-max 2)
 
     # Model tuning:
     # - https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF

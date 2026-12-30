@@ -1,36 +1,33 @@
 {
-  "lastChangelogVersion": "1.7.0",
-  "defaultProvider": "llamacpp",
-  "defaultModel": "Qwen4-35B-A3B",
-  "hideThinkingBlock": false,
-  "packages": [
-    "npm:@narumitw/pi-stamp",
-    "npm:@tintinweb/pi-subagents"
-  ],
-  "defaultThinkingLevel": "medium",
-  "enabledModels": [
-    "llamacpp/128k-text-image",
-    "llamacpp/256k-text-image",
-    "llamacpp/Qwen3.8-27B",
-    "llamacpp/Qwen4-35B-A3B",
-    "llamacpp/Inkling-2-Mini",
-    "openrouter/deepseek/deepseek-v4.1-flash-1017"
-  ],
-  "theme": "dark",
-  "compaction": {
-    "enabled": true
-  },
-  "modelThinkingLevels": {
-    "llamacpp/Qwen3.8-27B": "xhigh",
-    "llamacpp/Qwen4-35B-A3B": "high",
-    "llamacpp/Inkling-2-Mini": "high",
-    "llamacpp/128k-text-image": "off",
-    "llamacpp/256k-text-image": "off",
-    "openrouter/deepseek/deepseek-v4.1-flash-1017": "xhigh"
-  },
-  "extensionChangelogVersions": {
-    "{\"source\":\"npm:@narumitw/pi-stamp\",\"scope\":\"user\"}": "0.54.4",
-    "{\"source\":\"npm:@tintinweb/pi-subagents\",\"scope\":\"user\"}": "0.26.3"
-  },
-  "tuiMode": "regular"
+    "lastChangelogVersion": "1.7.0",
+    "defaultProvider": "llamacpp",
+    "defaultModel": "Muse-Glimmer-1.5-30B",
+    "hideThinkingBlock": false,
+    "packages": [
+	"npm:@narumitw/pi-stamp",
+	"npm:@tintinweb/pi-subagents"
+    ],
+    "defaultThinkingLevel": "high",
+    "enabledModels": [
+	"llamacpp/Inkling-2-Mini",
+	"llamacpp/Muse-Glimmer-1.5-30B",
+	"llamacpp/Qwen4-35B-A3B",
+	"llamacpp/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+	"openrouter/deepseek/deepseek-v4.1-flash-1214",
+	"openrouter/google/gemini-4-neon",
+	"openrouter/mistralai/mistral-5-flash",
+	"openrouter/mistralai/mistral-5-nano"
+    ],
+    "theme": "dark",
+    "compaction": {
+	"enabled": true
+    },
+    "modelThinkingLevels": {
+	"llamacpp/Muse-Glimmer-1.5-30B": "xhigh"
+    },
+    "extensionChangelogVersions": {
+	"{\"source\":\"npm:@narumitw/pi-stamp\",\"scope\":\"user\"}": "0.54.4",
+	"{\"source\":\"npm:@tintinweb/pi-subagents\",\"scope\":\"user\"}": "0.26.3"
+    },
+    "tuiMode": "regular"
 }
