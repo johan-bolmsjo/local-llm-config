@@ -1,11 +1,14 @@
 {
     "lastChangelogVersion": "1.7.0",
     "defaultProvider": "llamacpp",
-    "defaultModel": "Muse-Glimmer-1.5-30B",
-    "hideThinkingBlock": false,
+    "defaultModel": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "hideThinkingBlock": true,
     "packages": [
 	"npm:@narumitw/pi-stamp",
-	"npm:@tintinweb/pi-subagents"
+	"npm:@sting8k/pi-vcc",
+	"npm:@juicesharp/rpiv-todo",
+	"npm:@juicesharp/rpiv-ask-user-question",
+	"npm:pi-subagents"
     ],
     "defaultThinkingLevel": "high",
     "enabledModels": [
@@ -20,14 +23,49 @@
     ],
     "theme": "dark",
     "compaction": {
-	"enabled": true
+	"enabled": true,
+	"reserveTokens": 32000,
+	"modelOverrides": {
+            "llamacpp/Muse-Glimmer-1.5-30B": {
+		"reserveTokens": 35000
+            },
+            "llamacpp/Qwen4-35B-A3B": {
+		"reserveTokens": 35000
+            },
+            "llamacpp/mistralai/NemoChonk-Nano-95B-A7B-Preview": {
+		"reserveTokens": 50000
+            }
+	}
     },
     "modelThinkingLevels": {
 	"llamacpp/Muse-Glimmer-1.5-30B": "xhigh"
     },
     "extensionChangelogVersions": {
-	"{\"source\":\"npm:@narumitw/pi-stamp\",\"scope\":\"user\"}": "0.54.4",
-	"{\"source\":\"npm:@tintinweb/pi-subagents\",\"scope\":\"user\"}": "0.26.3"
+	"{\"source\":\"npm:@narumitw/pi-stamp\",\"scope\":\"user\"}": "0.54.13",
+	"{\"source\":\"npm:@sting8k/pi-vcc\",\"scope\":\"user\"}": "0.13.2",
+	"{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.91.0"
     },
-    "tuiMode": "regular"
+    "tuiMode": "regular",
+    "subagents": {
+	"agentOverrides": {
+	    "claude-code": {
+		"disabled": true
+	    },
+	    "claude-code-writer": {
+		"disabled": true
+	    },
+	    "codex-exec": {
+		"disabled": true
+	    },
+	    "codex-exec-writer": {
+		"disabled": true
+	    },
+	    "cursor-agent": {
+		"disabled": true
+	    },
+	    "cursor-agent-writer": {
+		"disabled": true
+	    }
+	}
+    }
 }

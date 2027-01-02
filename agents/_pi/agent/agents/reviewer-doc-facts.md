@@ -1,9 +1,9 @@
 ---
 name: reviewer-doc-facts
-color: violet
 description: "Subagent for fact checking technical documentation against referenced data, that documents are internally consistent and that diagrams are correct. It covers Markdown, READMEs, documentation comments, manuals, help text, and technical reports. Read-only unless editing is requested; reports findings with stable rule IDs. Call the subagent with document paths and any task-specific focus. Detailed steering is not needed as the subagent defines the review criteria itself."
-prompt_mode: replace
-skills: true
+acceptanceRole: read-only
+systemPromptMode: replace
+inheritSkills: true
 ---
 
 # Role description: Technical fact checker
